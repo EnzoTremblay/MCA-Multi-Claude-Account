@@ -19,6 +19,8 @@ internal static class Program
     static readonly string IndexFile = Path.Combine(Root, "accounts.json");
     static readonly string Appdata = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
     static WebView2 _web = null!;
+    static string _lang = "fr";
+    static string Msg(string fr, string en) => _lang == "en" ? en : fr;
 
     [STAThread]
     static int Main(string[] args)
@@ -66,6 +68,7 @@ internal static class Program
         try
         {
             var msg = JsonDocument.Parse(e.WebMessageAsJson).RootElement;
+            if (msg.TryGetProperty("lang", out var lv)) _lang = lv.GetString() ?? _lang;
             var cmd = msg.GetProperty("cmd").GetString();
             string? Id() => msg.TryGetProperty("id", out var v) ? v.GetString() : null;
             string? Nm() => msg.TryGetProperty("name", out var v) ? v.GetString() : null;
@@ -83,7 +86,7 @@ internal static class Program
                 case "delete": Delete(Id(), msg.TryGetProperty("purge", out var p) && p.GetBoolean()); break;
             }
         }
-        catch (Exception ex) { Toast("Erreur : " + ex.Message); }
+        catch (Exception ex) { Toast(Msg("Erreur : ", "Error: ") + ex.Message); }
         PushList();
     }
 
@@ -116,8 +119,10 @@ internal static class Program
     static string Clean(string? name)
     {
         var n = (name ?? "").Trim();
-        if (n.Length == 0) throw new Exception("Nom vide.");
-        if (!Regex.IsMatch(n, @"^[\w \-]+$")) throw new Exception("Nom : lettres, chiffres, espace, - ou _ seulement.");
+        if (n.Length == 0) throw new Exception(Msg("Nom vide.", "Empty name."));
+        if (!Regex.IsMatch(n, @"^[\w \-]+$")) throw new Exception(Msg(
+            "Nom : lettres, chiffres, espace, - ou _ seulement.",
+            "Name: letters, digits, space, - or _ only."));
         return n;
     }
 
@@ -128,7 +133,7 @@ internal static class Program
         "loc = \"\"\r\n" +
         "Do While Not ex.StdOut.AtEndOfStream : loc = loc & ex.StdOut.ReadLine() : Loop\r\n" +
         "loc = Trim(loc)\r\n" +
-        "If loc = \"\" Then MsgBox \"Claude Desktop introuvable.\", 16, \"MCA\" : WScript.Quit 1\r\n" +
+        "If loc = \"\" Then MsgBox \"Claude Desktop introuvable / not found.\", 16, \"MCA\" : WScript.Quit 1\r\n" +
         "sh.Run \"\"\"\" & loc & \"\\app\\Claude.exe\"\" --user-data-dir=\"\"\" & sh.ExpandEnvironmentStrings(\"" +
         dataDir.Replace("\\", "\\\\") + "\") & \"\"\"\", 0, False\r\n";
 
@@ -140,7 +145,7 @@ internal static class Program
         var name = Clean(rawName);
         var list = Load();
         if (list.Any(a => a.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
-            throw new Exception("Ce compte existe deja.");
+            throw new Exception(Msg("Ce compte existe deja.", "This account already exists."));
         var folder = Path.Combine(Root, name);
         Directory.CreateDirectory(folder);
         var dataDir = $"%APPDATA%\\Claude-{name}";
@@ -174,10 +179,10 @@ internal static class Program
         var a = list.First(x => x.Id == id);
         if (name.Equals(a.Name, StringComparison.Ordinal)) return;
         if (list.Any(x => x.Id != id && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
-            throw new Exception("Ce nom est deja pris.");
+            throw new Exception(Msg("Ce nom est deja pris.", "This name is already taken."));
 
         var newFolder = Path.Combine(Path.GetDirectoryName(a.Folder)!, name);
-        if (Directory.Exists(newFolder)) throw new Exception("Un dossier porte deja ce nom.");
+        if (Directory.Exists(newFolder)) throw new Exception(Msg("Un dossier porte deja ce nom.", "A folder with this name already exists."));
         var oldScript = ScriptPath(a);
         Directory.Move(a.Folder, newFolder);
         var movedScript = Path.Combine(newFolder, Path.GetFileName(oldScript));
@@ -200,12 +205,12 @@ internal static class Program
     {
         var list = Load();
         var a = list.First(x => x.Id == id);
-        using var dlg = new FolderBrowserDialog { Description = $"Nouvel emplacement pour « {a.Name} »" };
+        using var dlg = new FolderBrowserDialog { Description = Msg($"Nouvel emplacement pour « {a.Name} »", $"New location for “{a.Name}”") };
         if (dlg.SelectedPath == "") dlg.SelectedPath = Path.GetDirectoryName(a.Folder)!;
         if (dlg.ShowDialog() != DialogResult.OK) return;
         var dest = Path.Combine(dlg.SelectedPath, a.Name);
         if (string.Equals(dest, a.Folder, StringComparison.OrdinalIgnoreCase)) return;
-        if (Directory.Exists(dest)) throw new Exception("Un dossier du meme nom existe deja a cet endroit.");
+        if (Directory.Exists(dest)) throw new Exception(Msg("Un dossier du meme nom existe deja a cet endroit.", "A folder with the same name already exists there."));
         Directory.Move(a.Folder, dest);
         var i = list.FindIndex(x => x.Id == id);
         list[i] = a with { Folder = dest };

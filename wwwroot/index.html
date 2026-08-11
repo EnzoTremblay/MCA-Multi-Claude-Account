@@ -26,10 +26,22 @@
     display:flex; justify-content:center;
   }
   .app{width:100%; max-width:640px; padding:26px 20px 40px; display:flex; flex-direction:column; min-height:100%}
-  header{margin-bottom:18px}
+  header{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:18px}
+  .brand{display:flex; align-items:center; gap:12px}
+  .brand .logo{border-radius:9px; box-shadow:var(--shadow)}
   h1{font-size:19px; font-weight:650; margin:0; letter-spacing:.2px}
   h1 span{color:var(--accent)}
   .sub{color:var(--muted); font-size:13px; margin-top:2px}
+
+  .header-actions{display:flex; align-items:center; gap:8px; flex:none}
+  .langbtn{height:38px; padding:0 13px; border-radius:19px; border:1px solid var(--line); background:var(--panel);
+    color:var(--muted); cursor:pointer; font-weight:650; font-size:12.5px; letter-spacing:.5px;
+    transition:color .15s,border-color .15s,background .15s}
+  .langbtn:hover{color:var(--accent); border-color:var(--accent); background:var(--accent-weak)}
+  .infobtn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--panel);
+    color:var(--muted); cursor:pointer; display:grid; place-items:center; flex:none;
+    transition:color .15s,border-color .15s,background .15s}
+  .infobtn:hover{color:var(--accent); border-color:var(--accent); background:var(--accent-weak)}
 
   .toolbar{display:flex; gap:10px; margin:6px 0 14px}
   .search{flex:1; position:relative}
@@ -71,7 +83,7 @@
 
   /* menu */
   .menu{position:fixed; z-index:30; background:var(--card); border:1px solid var(--line); border-radius:11px;
-    box-shadow:var(--shadow); padding:5px; min-width:180px; display:none}
+    box-shadow:var(--shadow); padding:5px; min-width:190px; display:none}
   .menu button{display:flex; width:100%; gap:9px; align-items:center; padding:9px 10px; border:0; background:transparent;
     color:var(--text); font-size:13.5px; border-radius:7px; cursor:pointer; text-align:left}
   .menu button:hover{background:var(--panel)}
@@ -97,21 +109,13 @@
     transition:transform .2s, opacity .2s; pointer-events:none; max-width:80%}
   .toast.show{transform:translateX(-50%) translateY(0); opacity:1}
 
-  /* bouton info + page d'aide */
-  header{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
-  .brand{display:flex; align-items:center; gap:12px}
-  .brand .logo{border-radius:9px; box-shadow:var(--shadow)}
-  .infobtn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--panel);
-    color:var(--muted); cursor:pointer; display:grid; place-items:center; flex:none;
-    transition:color .15s,border-color .15s,background .15s}
-  .infobtn:hover{color:var(--accent); border-color:var(--accent); background:var(--accent-weak)}
-
+  /* page d'aide */
   .help{position:fixed; inset:0; background:var(--bg); z-index:60; display:none; flex-direction:column}
   .help.show{display:flex}
   .help-top{display:flex; align-items:center; gap:10px; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--panel)}
   .help-top h2{font-size:16px; margin:0; flex:1}
   .help-body{overflow:auto; padding:24px 22px 60px; max-width:680px; margin:0 auto; width:100%}
-  .help-body h3{font-size:15px; margin:24px 0 8px; display:flex; align-items:center; gap:8px}
+  .help-body h3{font-size:15px; margin:24px 0 8px}
   .help-body h3:first-child{margin-top:0}
   .help-body p,.help-body li{font-size:14px; line-height:1.6}
   .help-body ol,.help-body ul{padding-left:22px; margin:8px 0}
@@ -131,113 +135,212 @@
       <img class="logo" src="logo.png" alt="" width="38" height="38">
       <div>
         <h1>Multi<span>Claude</span>Account</h1>
-        <div class="sub">Gère et lance tes comptes Claude Desktop.</div>
+        <div class="sub" id="sub"></div>
       </div>
     </div>
-    <button class="infobtn" id="infoBtn" title="Aide & configuration" aria-label="Aide">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.15" fill="currentColor" stroke="none"/></svg>
-    </button>
+    <div class="header-actions">
+      <button class="langbtn" id="langBtn" title="Language / Langue"></button>
+      <button class="infobtn" id="infoBtn" aria-label="Help">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
   </header>
 
   <div class="toolbar">
     <div class="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input id="q" type="text" placeholder="Rechercher un compte…" autocomplete="off" spellcheck="false">
+      <input id="q" type="text" autocomplete="off" spellcheck="false">
     </div>
     <button class="add" id="addBtn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
-      Ajouter
+      <span id="addLabel"></span>
     </button>
   </div>
 
   <div class="tabs">
-    <button class="tab on" data-view="active" id="tabActive">Comptes</button>
-    <button class="tab" data-view="archived" id="tabArchive">Archive</button>
+    <button class="tab on" data-view="active" id="tabActive"></button>
+    <button class="tab" data-view="archived" id="tabArchive"></button>
   </div>
 
   <div class="list" id="list"></div>
 </div>
 
-<!-- menu contextuel -->
 <div class="menu" id="menu"></div>
-
-<!-- modal generique -->
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 
-<!-- page d'aide -->
 <div class="help" id="help">
   <div class="help-top">
-    <button class="iconbtn" id="helpClose" title="Fermer" aria-label="Fermer">
+    <button class="iconbtn" id="helpClose" aria-label="Close">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
     </button>
-    <h2>Aide &amp; configuration</h2>
+    <h2 id="helpTitle"></h2>
   </div>
-  <div class="help-body">
-    <h3>À quoi sert MCA</h3>
-    <p>MultiClaudeAccount gère plusieurs comptes Claude Desktop sur le même PC. Chaque compte
-    a son propre dossier de session isolé : tu peux donc rester connecté à plusieurs comptes
-    en parallèle et passer de l'un à l'autre en un clic.</p>
-
-    <h3>Ajouter et connecter un nouveau compte</h3>
-    <div class="callout warn">
-      <span class="h">⚠️ Avant d'ajouter un compte</span>
-      Ferme d'abord les fenêtres Claude déjà ouvertes. Claude reste souvent actif dans la
-      <b>barre des tâches Windows</b> (et dans la zone de notification, en bas à droite) même
-      quand tu crois l'avoir fermé. Plusieurs sessions ouvertes en même temps peuvent
-      s'emmêler au moment de la connexion. Fais un clic droit sur l'icône Claude → « Fermer la
-      fenêtre » / « Quitter » avant de continuer.
-    </div>
-    <ol>
-      <li>Clique sur le bouton vert <b>+ Ajouter</b>.</li>
-      <li>Saisis un <b>nom</b> pour le compte (ex. le prénom ou le rôle), puis valide.</li>
-      <li>Une fenêtre Claude s'ouvre et demande de te connecter.</li>
-      <li><b>Connecte-toi avec ton adresse courriel</b> (option « Continuer avec un e-mail »),
-      <b>pas</b> avec « Continuer avec Google ».
-        <div class="callout">
-          <span class="h">Pourquoi l'e-mail plutôt que Google ?</span>
-          La connexion par courriel se fait entièrement dans la fenêtre du compte et reste bien
-          isolée. La connexion Google ouvre un flux partagé qui peut réutiliser une session
-          déjà active et brancher le mauvais compte. Le courriel garantit que le nouveau compte
-          se connecte proprement et séparément.
-        </div>
-      </li>
-      <li>Une fois connecté, le compte est prêt : il apparaît dans la liste et se relance
-      ensuite d'un simple clic.</li>
-    </ol>
-
-    <h3>Lancer un compte existant</h3>
-    <p>Clique sur une ligne de la liste pour ouvrir sa session Claude. Si cette session est
-    déjà ouverte, Windows ramène simplement sa fenêtre au premier plan (c'est normal).</p>
-
-    <h3>Gérer un compte (menu ⋮)</h3>
-    <ul>
-      <li><b>Ouvrir le dossier source</b> (icône dossier) : ouvre l'emplacement du compte dans l'Explorateur.</li>
-      <li><b>Éditer le script</b> : ouvre le fichier <code>.vbs</code> de lancement.</li>
-      <li><b>Renommer</b> : change le nom (le compte reste connecté).</li>
-      <li><b>Déplacer le dossier</b> : range le dossier du compte ailleurs.</li>
-      <li><b>Archiver</b> : masque le compte dans l'onglet <b>Archive</b> (réversible).</li>
-      <li><b>Supprimer</b> : retire le compte, avec option d'effacer aussi la session.</li>
-    </ul>
-
-    <h3>À garder en tête</h3>
-    <ul>
-      <li>Chaque compte ouvre sa propre fenêtre Claude ; elles restent actives dans la barre
-      des tâches. <b>Ferme celles dont tu ne te sers pas</b>, surtout avant d'ajouter un
-      nouveau compte.</li>
-      <li>Un compte peut pointer vers le <b>profil Claude par défaut</b> (celui déjà utilisé sur ce PC) ; chaque autre compte a sa propre session isolée.</li>
-      <li>Pour la première connexion d'un compte : toujours l'<b>adresse courriel</b>, pas Google.</li>
-    </ul>
-    <p class="muted">Astuce : garde un nom court et clair par compte, ça facilite la recherche en haut.</p>
-  </div>
+  <div class="help-body" id="helpBody"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 const bridge = window.chrome.webview;
+const $ = s => document.querySelector(s);
 let accounts = [], view = "active", menuFor = null;
+let lang = localStorage.getItem("mca-lang") || ((navigator.language||"en").toLowerCase().startsWith("fr") ? "fr" : "en");
 
-function send(o){ bridge.postMessage(o); }
+// ---- traductions -------------------------------------------------------
+const I18N = {
+  fr: {
+    sub:"Gère et lance tes comptes Claude Desktop.",
+    searchPh:"Rechercher un compte…",
+    add:"Ajouter", tabAccounts:"Comptes", tabArchive:"Archive",
+    infoTitle:"Aide & configuration", helpTitle:"Aide & configuration", helpClose:"Fermer",
+    emptyNone:"Aucun compte. Clique sur « Ajouter » pour commencer.",
+    emptyNoResult:"Aucun résultat.",
+    hintLaunch:"Cliquer pour lancer", hintArchived:"Archivé",
+    launchTitle:"Ouvrir la session Claude", openTitle:"Ouvrir le dossier source", moreTitle:"Plus d'options",
+    mEdit:"Éditer le script", mRename:"Renommer", mMove:"Déplacer le dossier",
+    mArchive:"Archiver", mUnarchive:"Désarchiver", mDelete:"Supprimer",
+    addTitle:"Nouveau compte", renameTitle:"Renommer le compte",
+    nameDesc:"Nom du compte (lettres, chiffres, espace, - ou _).",
+    cancel:"Annuler", validate:"Valider",
+    deleteTitle:"Supprimer « {n} » ?",
+    deleteDesc:"Le script et le dossier seront supprimés. Action irréversible.",
+    deletePurge:"Effacer aussi la session (déconnexion, données de login)",
+    deleteBtn:"Supprimer",
+    helpHtml:`
+      <h3>À quoi sert MCA</h3>
+      <p>MultiClaudeAccount gère plusieurs comptes Claude Desktop sur le même PC. Chaque compte
+      a son propre dossier de session isolé : tu peux donc rester connecté à plusieurs comptes
+      en parallèle et passer de l'un à l'autre en un clic.</p>
+
+      <h3>Ajouter et connecter un nouveau compte</h3>
+      <div class="callout warn">
+        <span class="h">⚠️ Avant d'ajouter un compte</span>
+        Ferme d'abord les fenêtres Claude déjà ouvertes. Claude reste souvent actif dans la
+        <b>barre des tâches Windows</b> (et dans la zone de notification, en bas à droite) même
+        quand tu crois l'avoir fermé. Plusieurs sessions ouvertes en même temps peuvent
+        s'emmêler au moment de la connexion. Fais un clic droit sur l'icône Claude → « Fermer la
+        fenêtre » / « Quitter » avant de continuer.
+      </div>
+      <ol>
+        <li>Clique sur le bouton vert <b>+ Ajouter</b>.</li>
+        <li>Saisis un <b>nom</b> pour le compte (ex. le prénom ou le rôle), puis valide.</li>
+        <li>Une fenêtre Claude s'ouvre et demande de te connecter.</li>
+        <li><b>Connecte-toi avec ton adresse courriel</b> (option « Continuer avec un e-mail »),
+        <b>pas</b> avec « Continuer avec Google ».
+          <div class="callout">
+            <span class="h">Pourquoi l'e-mail plutôt que Google ?</span>
+            La connexion par courriel se fait entièrement dans la fenêtre du compte et reste bien
+            isolée. La connexion Google ouvre un flux partagé qui peut réutiliser une session
+            déjà active et brancher le mauvais compte. Le courriel garantit que le nouveau compte
+            se connecte proprement et séparément.
+          </div>
+        </li>
+        <li>Une fois connecté, le compte est prêt : il apparaît dans la liste et se relance
+        ensuite d'un simple clic.</li>
+      </ol>
+
+      <h3>Lancer un compte existant</h3>
+      <p>Clique sur une ligne de la liste pour ouvrir sa session Claude. Si cette session est
+      déjà ouverte, Windows ramène simplement sa fenêtre au premier plan (c'est normal).</p>
+
+      <h3>Gérer un compte (menu ⋮)</h3>
+      <ul>
+        <li><b>Ouvrir le dossier source</b> (icône dossier) : ouvre l'emplacement du compte dans l'Explorateur.</li>
+        <li><b>Éditer le script</b> : ouvre le fichier <code>.vbs</code> de lancement.</li>
+        <li><b>Renommer</b> : change le nom (le compte reste connecté).</li>
+        <li><b>Déplacer le dossier</b> : range le dossier du compte ailleurs.</li>
+        <li><b>Archiver</b> : masque le compte dans l'onglet <b>Archive</b> (réversible).</li>
+        <li><b>Supprimer</b> : retire le compte, avec option d'effacer aussi la session.</li>
+      </ul>
+
+      <h3>À garder en tête</h3>
+      <ul>
+        <li>Chaque compte ouvre sa propre fenêtre Claude ; elles restent actives dans la barre
+        des tâches. <b>Ferme celles dont tu ne te sers pas</b>, surtout avant d'ajouter un
+        nouveau compte.</li>
+        <li>Un compte peut pointer vers le <b>profil Claude par défaut</b> (celui déjà utilisé sur ce PC) ; chaque autre compte a sa propre session isolée.</li>
+        <li>Pour la première connexion d'un compte : toujours l'<b>adresse courriel</b>, pas Google.</li>
+      </ul>
+      <p class="muted">Astuce : garde un nom court et clair par compte, ça facilite la recherche en haut.</p>`
+  },
+  en: {
+    sub:"Manage and launch your Claude Desktop accounts.",
+    searchPh:"Search an account…",
+    add:"Add", tabAccounts:"Accounts", tabArchive:"Archive",
+    infoTitle:"Help & setup", helpTitle:"Help & setup", helpClose:"Close",
+    emptyNone:"No account yet. Click “Add” to get started.",
+    emptyNoResult:"No results.",
+    hintLaunch:"Click to launch", hintArchived:"Archived",
+    launchTitle:"Open Claude session", openTitle:"Open source folder", moreTitle:"More options",
+    mEdit:"Edit the script", mRename:"Rename", mMove:"Move the folder",
+    mArchive:"Archive", mUnarchive:"Unarchive", mDelete:"Delete",
+    addTitle:"New account", renameTitle:"Rename account",
+    nameDesc:"Account name (letters, digits, space, - or _).",
+    cancel:"Cancel", validate:"Confirm",
+    deleteTitle:"Delete “{n}”?",
+    deleteDesc:"The script and folder will be deleted. This cannot be undone.",
+    deletePurge:"Also erase the session (sign-out, login data)",
+    deleteBtn:"Delete",
+    helpHtml:`
+      <h3>What MCA is for</h3>
+      <p>MultiClaudeAccount manages several Claude Desktop accounts on the same PC. Each account
+      has its own isolated session folder, so you can stay signed in to several accounts at once
+      and switch between them in a click.</p>
+
+      <h3>Add and connect a new account</h3>
+      <div class="callout warn">
+        <span class="h">⚠️ Before adding an account</span>
+        First close any Claude windows already open. Claude often stays active in the
+        <b>Windows taskbar</b> (and in the notification area, bottom-right) even when you think
+        you closed it. Several sessions open at once can get tangled during sign-in. Right-click
+        the Claude icon → “Close window” / “Quit” before continuing.
+      </div>
+      <ol>
+        <li>Click the green <b>+ Add</b> button.</li>
+        <li>Enter a <b>name</b> for the account (e.g. the person or the role), then confirm.</li>
+        <li>A Claude window opens and asks you to sign in.</li>
+        <li><b>Sign in with your email address</b> (the “Continue with email” option),
+        <b>not</b> with “Continue with Google.”
+          <div class="callout">
+            <span class="h">Why email rather than Google?</span>
+            Email sign-in happens entirely inside the account's own window and stays properly
+            isolated. Google sign-in opens a shared flow that can reuse an already-active session
+            and connect the wrong account. Email guarantees the new account signs in cleanly and
+            separately.
+          </div>
+        </li>
+        <li>Once signed in, the account is ready: it appears in the list and relaunches with a
+        single click afterwards.</li>
+      </ol>
+
+      <h3>Launch an existing account</h3>
+      <p>Click a row in the list to open its Claude session. If that session is already open,
+      Windows simply brings its window to the front (that's normal).</p>
+
+      <h3>Manage an account (⋮ menu)</h3>
+      <ul>
+        <li><b>Open source folder</b> (folder icon): opens the account's location in File Explorer.</li>
+        <li><b>Edit the script</b>: opens the launcher <code>.vbs</code> file.</li>
+        <li><b>Rename</b>: changes the name (the account stays signed in).</li>
+        <li><b>Move the folder</b>: relocates the account's folder elsewhere.</li>
+        <li><b>Archive</b>: hides the account in the <b>Archive</b> tab (reversible).</li>
+        <li><b>Delete</b>: removes the account, with an option to also erase the session.</li>
+      </ul>
+
+      <h3>Good to keep in mind</h3>
+      <ul>
+        <li>Each account opens its own Claude window; they stay active in the taskbar.
+        <b>Close the ones you're not using</b>, especially before adding a new account.</li>
+        <li>An account can point to the <b>default Claude profile</b> (the one already used on this PC); every other account has its own isolated session.</li>
+        <li>For an account's first sign-in: always the <b>email address</b>, not Google.</li>
+      </ul>
+      <p class="muted">Tip: keep a short, clear name per account — it makes the search box faster.</p>`
+  }
+};
+const t = k => (I18N[lang][k] ?? k);
+
+// ---- bridge ------------------------------------------------------------
+function send(o){ bridge.postMessage(Object.assign({lang}, o)); }
 bridge.addEventListener("message", e => {
   const d = e.data;
   if(d.type === "list"){ accounts = d.accounts; render(); }
@@ -245,9 +348,7 @@ bridge.addEventListener("message", e => {
 });
 
 // ---- rendu -------------------------------------------------------------
-const $ = s => document.querySelector(s);
 const listEl = $("#list"), qEl = $("#q");
-
 function initials(n){ return n.trim().slice(0,2).toUpperCase(); }
 function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -257,38 +358,36 @@ function render(){
     .filter(a => (view === "archived") === !!a.Archived)
     .filter(a => a.Name.toLowerCase().includes(q));
   if(rows.length === 0){
-    listEl.innerHTML = `<div class="empty">${accounts.length? "Aucun résultat." : "Aucun compte. Clique sur « Ajouter » pour commencer."}</div>`;
+    listEl.innerHTML = `<div class="empty">${accounts.length? t("emptyNoResult") : t("emptyNone")}</div>`;
     return;
   }
   listEl.innerHTML = rows.map(a => `
     <div class="row" data-id="${a.Id}">
-      <div class="main" data-act="launch" data-id="${a.Id}" title="Ouvrir la session Claude">
+      <div class="main" data-act="launch" data-id="${a.Id}" title="${t("launchTitle")}">
         <div class="avatar">${esc(initials(a.Name))}</div>
         <div style="min-width:0">
           <div class="name">${esc(a.Name)}</div>
-          <div class="hint">${a.Archived? "Archivé" : "Cliquer pour lancer"}</div>
+          <div class="hint">${a.Archived? t("hintArchived") : t("hintLaunch")}</div>
         </div>
       </div>
-      <button class="iconbtn" data-act="open" data-id="${a.Id}" title="Ouvrir le dossier source">
+      <button class="iconbtn" data-act="open" data-id="${a.Id}" title="${t("openTitle")}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       </button>
-      <button class="iconbtn" data-act="menu" data-id="${a.Id}" title="Plus d'options">
+      <button class="iconbtn" data-act="menu" data-id="${a.Id}" title="${t("moreTitle")}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
       </button>
     </div>`).join("");
 }
 
-// ---- interactions liste ------------------------------------------------
 listEl.addEventListener("click", e => {
-  const t = e.target.closest("[data-act]"); if(!t) return;
-  const id = t.dataset.id, act = t.dataset.act;
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const id = el.dataset.id, act = el.dataset.act;
   if(act === "launch") send({cmd:"launch", id});
   else if(act === "open") send({cmd:"open", id});
-  else if(act === "menu") openMenu(t, id);
+  else if(act === "menu") openMenu(el, id);
 });
 qEl.addEventListener("input", render);
 
-// ---- onglets -----------------------------------------------------------
 document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("on"));
   tab.classList.add("on"); view = tab.dataset.view; render();
@@ -299,12 +398,12 @@ const menuEl = $("#menu");
 function openMenu(anchor, id){
   const a = accounts.find(x => x.Id === id); menuFor = id;
   menuEl.innerHTML = `
-    <button data-m="edit">✎ Éditer le script</button>
-    <button data-m="rename">↻ Renommer</button>
-    <button data-m="move">⇄ Déplacer le dossier</button>
-    <button data-m="archive">${a.Archived? "◱ Désarchiver" : "▤ Archiver"}</button>
+    <button data-m="edit">✎ ${t("mEdit")}</button>
+    <button data-m="rename">↻ ${t("mRename")}</button>
+    <button data-m="move">⇄ ${t("mMove")}</button>
+    <button data-m="archive">${a.Archived? "◱ "+t("mUnarchive") : "▤ "+t("mArchive")}</button>
     <div class="sep"></div>
-    <button data-m="delete" class="danger">🗑 Supprimer</button>`;
+    <button data-m="delete" class="danger">🗑 ${t("mDelete")}</button>`;
   const r = anchor.getBoundingClientRect();
   menuEl.style.display = "block";
   const w = menuEl.offsetWidth, h = menuEl.offsetHeight;
@@ -319,7 +418,7 @@ menuEl.addEventListener("click", e => {
   if(m === "edit") send({cmd:"edit", id});
   else if(m === "move") send({cmd:"move", id});
   else if(m === "archive") send({cmd:"archive", id, on: !a.Archived});
-  else if(m === "rename") askName("Renommer le compte", a.Name, n => send({cmd:"rename", id, name:n}));
+  else if(m === "rename") askName(t("renameTitle"), a.Name, n => send({cmd:"rename", id, name:n}));
   else if(m === "delete") confirmDelete(a);
 });
 document.addEventListener("click", e => {
@@ -334,10 +433,10 @@ scrim.addEventListener("click", e => { if(e.target === scrim) close(); });
 
 function askName(title, value, ok){
   modal.innerHTML = `
-    <h3>${title}</h3>
-    <p>Nom du compte (lettres, chiffres, espace, - ou _).</p>
+    <h3>${esc(title)}</h3>
+    <p>${t("nameDesc")}</p>
     <input type="text" id="nm" value="${esc(value)}" spellcheck="false">
-    <div class="actions"><button class="btn" id="c">Annuler</button><button class="btn primary" id="o">Valider</button></div>`;
+    <div class="actions"><button class="btn" id="c">${t("cancel")}</button><button class="btn primary" id="o">${t("validate")}</button></div>`;
   scrim.style.display = "flex";
   const nm = $("#nm"); nm.focus(); nm.select();
   const go = () => { const v = nm.value.trim(); if(v){ close(); ok(v); } };
@@ -345,14 +444,14 @@ function askName(title, value, ok){
   nm.onkeydown = e => { if(e.key === "Enter") go(); if(e.key === "Escape") close(); };
 }
 
-$("#addBtn").onclick = () => askName("Nouveau compte", "", n => send({cmd:"add", name:n}));
+$("#addBtn").onclick = () => askName(t("addTitle"), "", n => send({cmd:"add", name:n}));
 
 function confirmDelete(a){
   modal.innerHTML = `
-    <h3>Supprimer « ${esc(a.Name)} » ?</h3>
-    <p>Le script et le dossier seront supprimés. Action irréversible.</p>
-    <label class="chk"><input type="checkbox" id="purge"> Effacer aussi la session (déconnexion, données de login)</label>
-    <div class="actions"><button class="btn" id="c">Annuler</button><button class="btn danger" id="o">Supprimer</button></div>`;
+    <h3>${t("deleteTitle").replace("{n}", esc(a.Name))}</h3>
+    <p>${t("deleteDesc")}</p>
+    <label class="chk"><input type="checkbox" id="purge"> ${t("deletePurge")}</label>
+    <div class="actions"><button class="btn" id="c">${t("cancel")}</button><button class="btn danger" id="o">${t("deleteBtn")}</button></div>`;
   scrim.style.display = "flex";
   $("#c").onclick = close;
   $("#o").onclick = () => { const p = $("#purge").checked; close(); send({cmd:"delete", id:a.Id, purge:p}); };
@@ -361,16 +460,37 @@ function confirmDelete(a){
 // ---- toast -------------------------------------------------------------
 let toastT;
 function toast(m){
-  const t = $("#toast"); t.textContent = m; t.classList.add("show");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200);
+  const el = $("#toast"); el.textContent = m; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-// ---- page d'aide -------------------------------------------------------
+// ---- aide + langue -----------------------------------------------------
 $("#infoBtn").onclick = () => $("#help").classList.add("show");
 $("#helpClose").onclick = () => $("#help").classList.remove("show");
 addEventListener("keydown", e => { if(e.key === "Escape") $("#help").classList.remove("show"); });
 
+function applyLang(){
+  document.documentElement.lang = lang;
+  $("#sub").textContent = t("sub");
+  qEl.placeholder = t("searchPh");
+  $("#addLabel").textContent = t("add");
+  $("#tabActive").textContent = t("tabAccounts");
+  $("#tabArchive").textContent = t("tabArchive");
+  $("#infoBtn").title = t("infoTitle");
+  $("#helpClose").title = t("helpClose");
+  $("#helpTitle").textContent = t("helpTitle");
+  $("#helpBody").innerHTML = t("helpHtml");
+  $("#langBtn").textContent = (lang === "fr") ? "EN" : "FR";
+  render();
+}
+$("#langBtn").onclick = () => {
+  lang = (lang === "fr") ? "en" : "fr";
+  localStorage.setItem("mca-lang", lang);
+  applyLang();
+};
+
 // go
+applyLang();
 send({cmd:"list"});
 </script>
 </body>

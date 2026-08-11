@@ -1,42 +1,42 @@
 <div align="center">
   <img src="wwwroot/logo.png" width="96" alt="MCA logo">
   <h1>MultiClaudeAccount (MCA)</h1>
-  <p><b>Gère et lance plusieurs comptes Claude Desktop sur un même PC Windows.</b></p>
+  <p><b>Manage and launch multiple Claude Desktop accounts on one Windows PC.</b></p>
+  <p>🌐 <b>English</b> · <a href="README.fr.md">Français</a></p>
 </div>
 
 ---
 
-MCA est une petite application de bureau (Windows 11) qui te laisse créer, lancer et
-organiser autant de comptes Claude Desktop que tu veux — chacun avec sa **propre session
-isolée**. Tu restes connecté à plusieurs comptes en parallèle et tu passes de l'un à l'autre
-en un clic.
+MCA is a small Windows 11 desktop app that lets you create, launch and organize as many
+Claude Desktop accounts as you want — each with its **own isolated session**. Stay signed in
+to several accounts at once and switch between them in a click.
 
-- 🔍 Recherche instantanée dans la liste des comptes
-- ➕ Ajout d'un compte en un clic (crée le script + ouvre la connexion)
-- 🗂️ Ouvrir le dossier · éditer le script · renommer · déplacer · archiver · supprimer
-- 🌗 Thème clair/sombre automatique · ⓘ page d'aide intégrée
-- 🪶 Léger : .NET + WebView2 (pas de Chromium embarqué)
+- 🔍 Instant search across your accounts
+- ➕ Add an account in one click (creates the script + opens sign-in)
+- 🗂️ Open folder · edit script · rename · move · archive · delete
+- 🌗 Automatic light/dark theme · 🌐 bilingual UI (EN/FR) · ⓘ built-in help
+- 🪶 Lightweight: .NET + WebView2 (no bundled Chromium)
 
 ## Installation
 
-### La façon la plus simple — via Claude Code
+### Easiest — via Claude Code
 
-Colle cette commande dans **Claude Code** (ou dans un terminal **PowerShell**) :
+Paste this into **Claude Code** (or a **PowerShell** terminal):
 
 ```powershell
 $d="$env:USERPROFILE\MCA-src"; if(Test-Path $d){git -C $d pull} else {git clone https://github.com/EnzoTremblay/MCA-Multi-Claude-Account.git $d}; & "$d\install.ps1"
 ```
 
-C'est tout. L'app se compile, un raccourci **MultiClaudeAccount** apparaît sur ton Bureau,
-et MCA se lance.
+That's it. The app builds, a **MultiClaudeAccount** shortcut appears on your Desktop, and MCA
+launches.
 
-> **Prérequis** : Windows 11, **Claude Desktop** installé, et le **SDK .NET 10**.
-> Si le SDK manque, installe-le d'abord :
+> **Requirements**: Windows 11, **Claude Desktop** installed, and the **.NET 10 SDK**.
+> If the SDK is missing, install it first:
 > ```powershell
 > winget install Microsoft.DotNet.SDK.10
 > ```
 
-### Installation manuelle
+### Manual install
 
 ```powershell
 git clone https://github.com/EnzoTremblay/MCA-Multi-Claude-Account.git
@@ -44,28 +44,27 @@ cd MCA-Multi-Claude-Account
 ./install.ps1
 ```
 
-## Utilisation
+## Usage
 
-1. Lance **MultiClaudeAccount** depuis le raccourci du Bureau.
-2. Clique **+ Ajouter**, donne un nom au compte, puis connecte-toi dans la fenêtre Claude
-   qui s'ouvre.
-3. Ensuite, un clic sur un compte relance sa session.
+1. Launch **MultiClaudeAccount** from the Desktop shortcut.
+2. Click **+ Add**, name the account, then sign in inside the Claude window that opens.
+3. Afterwards, one click on an account relaunches its session.
 
-Ouvre le bouton **ⓘ** dans l'app pour le guide pas-à-pas. Deux points importants y sont
-rappelés :
+Open the **ⓘ** button in the app for the step-by-step guide. Two important reminders there:
 
-- **Ferme les fenêtres Claude** qui restent ouvertes dans la barre des tâches avant
-  d'ajouter un nouveau compte.
-- Pour une première connexion, utilise ton **adresse courriel** plutôt que Google, pour que
-  le nouveau compte se connecte proprement et séparément.
+- **Close the Claude windows** left open in the taskbar before adding a new account.
+- For a first sign-in, use your **email address** rather than Google, so the new account
+  connects cleanly and separately.
 
-## Comment ça marche
+Switch the interface language anytime with the **EN / FR** button in the top-right corner.
 
-Chaque compte = un dossier contenant un script `.vbs` qui lance
-`Claude.exe --user-data-dir=...` vers un profil dédié. La liste des comptes est stockée dans
-`%USERPROFILE%\Claude-Accounts\accounts.json`. MCA n'embarque pas de navigateur : il utilise
-le runtime **WebView2** déjà présent sur Windows 11.
+## How it works
 
-## Licence
+Each account is a folder containing a `.vbs` script that launches
+`Claude.exe --user-data-dir=...` toward a dedicated profile. The account list lives in
+`%USERPROFILE%\Claude-Accounts\accounts.json`. MCA embeds no browser: it uses the **WebView2**
+runtime already present on Windows 11.
+
+## License
 
 [MIT](LICENSE)
